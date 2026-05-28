@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import api from '../../lib/api';
 import { AuthCard } from './AuthCard';
@@ -14,11 +14,6 @@ export default function CheckEmailPage() {
   const [isResending, setIsResending] = useState(false);
   const [resent, setResent] = useState(false);
   const [error, setError] = useState('');
-
-  // Reset transient state if route entered without an email (handled by Navigate below)
-  useEffect(() => {
-    setError('');
-  }, [email]);
 
   if (!email) {
     return <Navigate to="/forgot-password" replace />;
