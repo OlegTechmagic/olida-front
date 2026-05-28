@@ -63,6 +63,8 @@ export default function LoginPage() {
               required
               autoFocus
               autoComplete="email"
+              aria-invalid={error ? 'true' : undefined}
+              aria-describedby={error ? 'login-error' : undefined}
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -74,12 +76,14 @@ export default function LoginPage() {
               placeholder="Enter your password"
               required
               autoComplete="current-password"
+              aria-invalid={error ? 'true' : undefined}
+              aria-describedby={error ? 'login-error' : undefined}
             />
           </div>
         </div>
 
         {error && (
-          <p role="alert" className="text-sm text-destructive text-center">
+          <p id="login-error" role="alert" className="text-sm text-destructive text-center">
             {error}
           </p>
         )}
