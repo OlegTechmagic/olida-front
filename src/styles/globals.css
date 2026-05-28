@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Olida tokens (light theme only — no dark mode in MVP) */
+    --background: 43 33% 94%;            /* #f6f3eb cream */
+    --foreground: 20 9% 11%;             /* #1e1b19 near-black */
+
+    --card: 30 60% 99%;                  /* #fefcfb off-white */
+    --card-foreground: 20 9% 11%;
+
+    --primary: 104 17% 32%;              /* #4d5e44 forest green */
+    --primary-foreground: 30 60% 99%;    /* #fefcfb */
+
+    --muted: 30 6% 92%;
+    --muted-foreground: 20 9% 41%;       /* #736660 */
+
+    --border: 30 6% 82%;                 /* #d4d1ce */
+    --input: 30 6% 82%;
+    --ring: 104 17% 32%;
+
+    --destructive: 4 71% 41%;
+    --destructive-foreground: 30 60% 99%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
