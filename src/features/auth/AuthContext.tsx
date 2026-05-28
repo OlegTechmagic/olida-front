@@ -8,7 +8,7 @@ export interface AuthUser {
   id: string;
   email: string;
   role: UserRole;
-  regionIds: string[];
+  locationIds: string[];
   firstName: string;
   lastName: string;
 }
@@ -40,7 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           id: payload.sub,
           email: payload.email,
           role: payload.role,
-          regionIds: payload.regionIds,
+          locationIds: payload.locationIds,
           firstName: payload.firstName,
           lastName: payload.lastName,
         });
