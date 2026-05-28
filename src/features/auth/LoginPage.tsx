@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from './useAuth';
+import { AuthCard } from './AuthCard';
+import { Button } from '../../components/ui/button';
+import { Input } from '../../components/ui/input';
+import { Label } from '../../components/ui/label';
+import { PasswordField } from './PasswordField';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -19,45 +24,75 @@ export default function LoginPage() {
       await login(email, password);
       navigate('/');
     } catch {
-      setError('Invalid email or password.');
+      setError('Incorrect email or password.');
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return (
-    <div style={{ maxWidth: 400, margin: '80px auto', padding: '0 16px' }}>
-      <h1>Olida RM</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoFocus
-          />
+    <AuthCard
+      footer={
+        <span>
+          By continuing, you agree to Olida’s{' '}
+          <a href="#" className="text-primary font-medium underline">
+            Terms of Service
+          </a>{' '}
+          and{' '}
+          <a href="#" className="text-primary font-medium underline">
+            Privacy Policy
+          </a>
+          .
+        </span>
+      }
+    >
+      <h1 className="text-2xl font-bold text-center text-foreground">
+        Log in to your Olida account
+      </h1>
+
+      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="e.g. john@gmail.com"
+              required
+              autoFocus
+              autoComplete="email"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="password">Password</Label>
+            <PasswordField
+              id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your password"
+              required
+              autoComplete="current-password"
+            />
+          </div>
         </div>
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+
+        {error && (
+          <p role="alert" className="text-sm text-destructive text-center">
+            {error}
+          </p>
+        )}
+
+        <div className="flex flex-col gap-2">
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Logging in…' : 'Log In'}
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link to="/forgot-password">Forgot Password?</Link>
+          </Button>
         </div>
-        {error && <p role="alert" style={{ color: 'red' }}>{error}</p>}
-        <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Signing in…' : 'Sign in'}
-        </button>
       </form>
-      <p>
-        <a href="/forgot-password">Forgot password?</a>
-      </p>
-    </div>
+    </AuthCard>
   );
 }
