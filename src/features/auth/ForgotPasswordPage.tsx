@@ -55,9 +55,10 @@ export default function ForgotPasswordPage() {
             autoFocus
             autoComplete="email"
             aria-invalid={error ? 'true' : undefined}
+            aria-describedby={error ? 'forgot-error' : undefined}
           />
           {error && (
-            <p role="alert" className="text-sm text-destructive">
+            <p id="forgot-error" role="alert" className="text-sm text-destructive">
               {error}
             </p>
           )}
