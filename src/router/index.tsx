@@ -5,6 +5,7 @@ import LoginPage from '../features/auth/LoginPage';
 import ForgotPasswordPage from '../features/auth/ForgotPasswordPage';
 import ResetPasswordPage from '../features/auth/ResetPasswordPage';
 import AdminShell from '../features/admin/AdminShell';
+import MembersPage from '../features/admin/MembersPage';
 import MembersShell from '../features/members/MembersShell';
 
 export const router = createBrowserRouter([
@@ -22,7 +23,7 @@ export const router = createBrowserRouter([
             element: <AdminShell />,
             children: [
               { index: true, element: <Navigate to="members" replace /> },
-              { path: 'members', element: <div>Members (Phase 2)</div> },
+              { path: 'members', element: <MembersPage /> },
               { path: 'locations', element: <div>Locations (Phase 3)</div> },
               { path: 'memberships', element: <div>Memberships (Phase 4)</div> },
             ],
