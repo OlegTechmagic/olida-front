@@ -7,16 +7,21 @@ export interface LocationDto {
   address: string;
 }
 
-export interface MembershipTypeDto {
+export interface MembershipPlanOption {
   id: string;
   name: string;
-  slug: 'virtual' | 'standard' | 'full_day';
-  requiresRemoteLockPin: boolean;
+  baseType: 'virtual' | 'standard' | 'full_day';
+}
+
+interface PlanApiShape {
+  id: string;
+  name: string;
+  template: { baseType: 'virtual' | 'standard' | 'full_day' };
 }
 
 let cache: {
   locations: LocationDto[];
-  membershipTypes: MembershipTypeDto[];
+  membershipPlans: MembershipPlanOption[];
 } | null = null;
 
 export function invalidateReferenceData(): void {
@@ -25,8 +30,8 @@ export function invalidateReferenceData(): void {
 
 export function useReferenceData() {
   const [locations, setLocations] = useState<LocationDto[]>(cache?.locations ?? []);
-  const [membershipTypes, setMembershipTypes] = useState<MembershipTypeDto[]>(
-    cache?.membershipTypes ?? [],
+  const [membershipPlans, setMembershipPlans] = useState<MembershipPlanOption[]>(
+    cache?.membershipPlans ?? [],
   );
   const [isLoading, setIsLoading] = useState(!cache);
   const [error, setError] = useState<string | null>(null);
@@ -39,13 +44,18 @@ export function useReferenceData() {
     let cancelled = false;
     Promise.all([
       api.get<LocationDto[]>('/admin/locations'),
-      api.get<MembershipTypeDto[]>('/admin/membership-types'),
+      api.get<PlanApiShape[]>('/admin/membership-plans?status=active'),
     ])
-      .then(([locsRes, typesRes]) => {
+      .then(([locsRes, plansRes]) => {
         if (cancelled) return;
-        cache = { locations: locsRes.data, membershipTypes: typesRes.data };
+        const plans: MembershipPlanOption[] = plansRes.data.map((p) => ({
+          id: p.id,
+          name: p.name,
+          baseType: p.template.baseType,
+        }));
+        cache = { locations: locsRes.data, membershipPlans: plans };
         setLocations(locsRes.data);
-        setMembershipTypes(typesRes.data);
+        setMembershipPlans(plans);
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -59,5 +69,5 @@ export function useReferenceData() {
     };
   }, []);
 
-  return { locations, membershipTypes, isLoading, error };
+  return { locations, membershipPlans, isLoading, error };
 }

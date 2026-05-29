@@ -8,7 +8,7 @@ export interface MemberDto {
   phone: string | null;
   role: 'super_admin' | 'region_admin' | 'member';
   isActive: boolean;
-  membershipType: { id: string; name: string; slug: 'virtual' | 'standard' | 'full_day' } | null;
+  membershipPlan: { id: string; name: string; baseType: 'virtual' | 'standard' | 'full_day' } | null;
   homeLocation: { id: string; name: string } | null;
   createdAt: string;
 }
@@ -18,7 +18,7 @@ export interface CreateMemberInput {
   lastName: string;
   email: string;
   phone?: string;
-  membershipTypeId: string;
+  membershipPlanId: string;
   homeLocationId: string;
 }
 
@@ -27,7 +27,7 @@ export interface UpdateMemberInput {
   lastName?: string;
   email?: string;
   phone?: string;
-  membershipTypeId?: string;
+  membershipPlanId?: string;
   homeLocationId?: string;
 }
 
