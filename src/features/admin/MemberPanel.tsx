@@ -36,7 +36,7 @@ interface FormState {
   lastName: string;
   email: string;
   phone: string;
-  membershipTypeId: string;
+  membershipPlanId: string;
   homeLocationId: string;
 }
 
@@ -45,7 +45,7 @@ interface FormErrors {
   lastName?: string;
   email?: string;
   phone?: string;
-  membershipTypeId?: string;
+  membershipPlanId?: string;
   homeLocationId?: string;
   form?: string;
 }
@@ -55,7 +55,7 @@ const empty: FormState = {
   lastName: '',
   email: '',
   phone: '',
-  membershipTypeId: '',
+  membershipPlanId: '',
   homeLocationId: '',
 };
 
@@ -64,7 +64,7 @@ function isAxiosError(err: unknown): err is { response?: { status?: number; data
 }
 
 export function MemberPanel({ open, member, onClose, onSaved }: MemberPanelProps) {
-  const { membershipTypes, locations } = useReferenceData();
+  const { membershipPlans, locations } = useReferenceData();
   const { user } = useAuth();
   const allowedLocations =
     user?.role === 'region_admin'
@@ -83,7 +83,7 @@ export function MemberPanel({ open, member, onClose, onSaved }: MemberPanelProps
         lastName: member.lastName,
         email: member.email,
         phone: member.phone ?? '',
-        membershipTypeId: member.membershipType?.id ?? '',
+        membershipPlanId: member.membershipPlan?.id ?? '',
         homeLocationId: member.homeLocation?.id ?? '',
       });
     } else {
@@ -104,7 +104,7 @@ export function MemberPanel({ open, member, onClose, onSaved }: MemberPanelProps
     if (!form.firstName.trim()) localErrors.firstName = 'First name is required.';
     if (!form.lastName.trim()) localErrors.lastName = 'Last name is required.';
     if (!form.email.trim()) localErrors.email = 'Email is required.';
-    if (!form.membershipTypeId) localErrors.membershipTypeId = 'Membership type is required.';
+    if (!form.membershipPlanId) localErrors.membershipPlanId = 'Membership plan is required.';
     if (!form.homeLocationId) localErrors.homeLocationId = 'Home location is required.';
     if (Object.keys(localErrors).length > 0) {
       setErrors(localErrors);
@@ -119,7 +119,7 @@ export function MemberPanel({ open, member, onClose, onSaved }: MemberPanelProps
           lastName: form.lastName,
           email: form.email,
           phone: form.phone || undefined,
-          membershipTypeId: form.membershipTypeId,
+          membershipPlanId: form.membershipPlanId,
           homeLocationId: form.homeLocationId,
         });
       } else {
@@ -128,7 +128,7 @@ export function MemberPanel({ open, member, onClose, onSaved }: MemberPanelProps
           lastName: form.lastName,
           email: form.email,
           phone: form.phone || undefined,
-          membershipTypeId: form.membershipTypeId,
+          membershipPlanId: form.membershipPlanId,
           homeLocationId: form.homeLocationId,
         });
       }
@@ -227,25 +227,25 @@ export function MemberPanel({ open, member, onClose, onSaved }: MemberPanelProps
           </div>
 
           <div className="flex flex-col gap-1">
-            <Label htmlFor="membershipType">Membership Type</Label>
+            <Label htmlFor="membershipPlan">Membership Plan</Label>
             <Select
-              value={form.membershipTypeId}
-              onValueChange={(v) => setField('membershipTypeId', v)}
+              value={form.membershipPlanId}
+              onValueChange={(v) => setField('membershipPlanId', v)}
             >
-              <SelectTrigger id="membershipType" aria-invalid={errors.membershipTypeId ? 'true' : undefined}>
-                <SelectValue placeholder="Select a type" />
+              <SelectTrigger id="membershipPlan" aria-invalid={errors.membershipPlanId ? 'true' : undefined}>
+                <SelectValue placeholder="Select a plan" />
               </SelectTrigger>
               <SelectContent>
-                {membershipTypes.map((t) => (
-                  <SelectItem key={t.id} value={t.id}>
-                    {t.name}
+                {membershipPlans.map((p) => (
+                  <SelectItem key={p.id} value={p.id}>
+                    {p.name}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            {errors.membershipTypeId && (
+            {errors.membershipPlanId && (
               <p role="alert" className="text-sm text-destructive">
-                {errors.membershipTypeId}
+                {errors.membershipPlanId}
               </p>
             )}
           </div>

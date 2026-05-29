@@ -23,7 +23,7 @@ export function MembersTable({ members, onEdit, onToggleStatus }: MembersTablePr
         <TableRow>
           <TableHead>Name</TableHead>
           <TableHead>Email</TableHead>
-          <TableHead>Membership Type</TableHead>
+          <TableHead>Membership Plan</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Home Location</TableHead>
           <TableHead aria-label="Actions" />
@@ -37,8 +37,8 @@ export function MembersTable({ members, onEdit, onToggleStatus }: MembersTablePr
             </TableCell>
             <TableCell className="text-muted-foreground">{m.email}</TableCell>
             <TableCell>
-              {m.membershipType ? (
-                <Badge variant="default">{m.membershipType.name}</Badge>
+              {m.membershipPlan ? (
+                <Badge variant="default">{m.membershipPlan.name}</Badge>
               ) : (
                 <span className="text-muted-foreground">—</span>
               )}
