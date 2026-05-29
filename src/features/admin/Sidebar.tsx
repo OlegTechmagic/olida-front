@@ -1,4 +1,4 @@
-import { Users, Building2, Settings, LogOut } from 'lucide-react';
+import { Users, Building2, CreditCard, Settings, LogOut } from 'lucide-react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { Logo } from '../../components/Logo';
 import { useAuth } from '../auth/useAuth';
@@ -36,6 +36,10 @@ export function Sidebar() {
         <NavLink to="/admin/locations" className={navLinkClass}>
           <Building2 aria-hidden="true" className="h-4 w-4" />
           Locations
+        </NavLink>
+        <NavLink to="/admin/memberships" className={navLinkClass}>
+          <CreditCard aria-hidden="true" className="h-4 w-4" />
+          Memberships
         </NavLink>
       </nav>
       <div className="border-b border-border" />

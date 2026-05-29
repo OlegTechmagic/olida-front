@@ -10,6 +10,8 @@ import AdminLayout from '../features/admin/AdminLayout';
 import MembersPage from '../features/admin/MembersPage';
 import LocationsPage from '../features/admin/locations/LocationsPage';
 import LocationDetailPage from '../features/admin/locations/LocationDetailPage';
+import MembershipsPage from '../features/admin/memberships/MembershipsPage';
+import MembershipDetailPage from '../features/admin/memberships/MembershipDetailPage';
 import SettingsStubPage from '../features/admin/SettingsStubPage';
 import MembersShell from '../features/members/MembersShell';
 
@@ -33,6 +35,8 @@ export const router = createBrowserRouter([
               { path: 'members', element: <MembersPage /> },
               { path: 'locations', element: <LocationsPage /> },
               { path: 'locations/:id', element: <LocationDetailPage /> },
+              { path: 'memberships', element: <MembershipsPage /> },
+              { path: 'memberships/:id', element: <MembershipDetailPage /> },
               { path: 'settings', element: <SettingsStubPage /> },
             ],
           },
