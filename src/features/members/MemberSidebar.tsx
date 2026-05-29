@@ -1,4 +1,4 @@
-import { Building2, User, LogOut } from 'lucide-react';
+import { Building2, CalendarDays, User, LogOut } from 'lucide-react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { Logo } from '../../components/Logo';
 import { useAuth } from '../auth/useAuth';
@@ -30,6 +30,10 @@ export function MemberSidebar() {
         <NavLink to="/portal/locations" className={navLinkClass}>
           <Building2 aria-hidden="true" className="h-4 w-4" />
           Browse
+        </NavLink>
+        <NavLink to="/portal/bookings" className={navLinkClass}>
+          <CalendarDays aria-hidden="true" className="h-4 w-4" />
+          Bookings
         </NavLink>
         <NavLink to="/portal/profile" className={navLinkClass}>
           <User aria-hidden="true" className="h-4 w-4" />
