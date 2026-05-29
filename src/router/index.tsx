@@ -8,6 +8,8 @@ import ResetPasswordPage from '../features/auth/ResetPasswordPage';
 import PasswordChangedPage from '../features/auth/PasswordChangedPage';
 import AdminLayout from '../features/admin/AdminLayout';
 import MembersPage from '../features/admin/MembersPage';
+import LocationsPage from '../features/admin/locations/LocationsPage';
+import LocationDetailPage from '../features/admin/locations/LocationDetailPage';
 import SettingsStubPage from '../features/admin/SettingsStubPage';
 import MembersShell from '../features/members/MembersShell';
 
@@ -29,6 +31,8 @@ export const router = createBrowserRouter([
             children: [
               { index: true, element: <Navigate to="members" replace /> },
               { path: 'members', element: <MembersPage /> },
+              { path: 'locations', element: <LocationsPage /> },
+              { path: 'locations/:id', element: <LocationDetailPage /> },
               { path: 'settings', element: <SettingsStubPage /> },
             ],
           },
