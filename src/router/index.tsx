@@ -15,6 +15,8 @@ import MembershipDetailPage from '../features/admin/memberships/MembershipDetail
 import SettingsStubPage from '../features/admin/SettingsStubPage';
 import MemberLayout from '../features/members/MemberLayout';
 import ProfilePage from '../features/members/ProfilePage';
+import BrowseLocationsPage from '../features/members/BrowseLocationsPage';
+import LocationBrowseDetailPage from '../features/members/LocationBrowseDetailPage';
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -52,6 +54,8 @@ export const router = createBrowserRouter([
             children: [
               { index: true, element: <Navigate to="profile" replace /> },
               { path: 'profile', element: <ProfilePage /> },
+              { path: 'locations', element: <BrowseLocationsPage /> },
+              { path: 'locations/:id', element: <LocationBrowseDetailPage /> },
             ],
           },
         ],
