@@ -26,7 +26,7 @@ export const router = createBrowserRouter([
     element: <ProtectedRoute />,
     children: [
       {
-        element: <RoleGuard allowedRoles={['super_admin', 'region_admin']} redirectTo="/portal/dashboard" />,
+        element: <RoleGuard allowedRoles={['super_admin', 'region_admin']} redirectTo="/portal/profile" />,
         children: [
           {
             path: '/admin',
