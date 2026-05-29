@@ -13,7 +13,8 @@ import LocationDetailPage from '../features/admin/locations/LocationDetailPage';
 import MembershipsPage from '../features/admin/memberships/MembershipsPage';
 import MembershipDetailPage from '../features/admin/memberships/MembershipDetailPage';
 import SettingsStubPage from '../features/admin/SettingsStubPage';
-import MembersShell from '../features/members/MembersShell';
+import MemberLayout from '../features/members/MemberLayout';
+import ProfilePage from '../features/members/ProfilePage';
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -47,10 +48,10 @@ export const router = createBrowserRouter([
         children: [
           {
             path: '/portal',
-            element: <MembersShell />,
+            element: <MemberLayout />,
             children: [
-              { index: true, element: <Navigate to="dashboard" replace /> },
-              { path: 'dashboard', element: <div>Dashboard (Phase 5)</div> },
+              { index: true, element: <Navigate to="profile" replace /> },
+              { path: 'profile', element: <ProfilePage /> },
             ],
           },
         ],
