@@ -19,6 +19,10 @@ let cache: {
   membershipTypes: MembershipTypeDto[];
 } | null = null;
 
+export function invalidateReferenceData(): void {
+  cache = null;
+}
+
 export function useReferenceData() {
   const [locations, setLocations] = useState<LocationDto[]>(cache?.locations ?? []);
   const [membershipTypes, setMembershipTypes] = useState<MembershipTypeDto[]>(
