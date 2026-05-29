@@ -17,6 +17,7 @@ import MemberLayout from '../features/members/MemberLayout';
 import ProfilePage from '../features/members/ProfilePage';
 import BrowseLocationsPage from '../features/members/BrowseLocationsPage';
 import LocationBrowseDetailPage from '../features/members/LocationBrowseDetailPage';
+import BookRoomPage from '../features/members/BookRoomPage';
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -56,6 +57,7 @@ export const router = createBrowserRouter([
               { path: 'profile', element: <ProfilePage /> },
               { path: 'locations', element: <BrowseLocationsPage /> },
               { path: 'locations/:id', element: <LocationBrowseDetailPage /> },
+              { path: 'locations/:id/book/:roomId', element: <BookRoomPage /> },
             ],
           },
         ],

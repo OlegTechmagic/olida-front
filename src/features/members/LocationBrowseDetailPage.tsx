@@ -106,8 +106,14 @@ export default function LocationBrowseDetailPage() {
                   <span>{money(room.dailyRate)}/day</span>
                   {room.isFullDayAvailable && <Badge variant="default">Full day</Badge>}
                 </div>
-                <Button type="button" variant="outline" size="sm" disabled className="w-fit">
-                  Book — coming soon
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="w-fit"
+                  onClick={() => navigate(`/portal/locations/${loc.id}/book/${room.id}`)}
+                >
+                  Book
                 </Button>
               </div>
             ))}
